@@ -24,6 +24,30 @@
           "value": "重根判据可用多项式给出 KdV 实区动量映射的临界值，从而确定相邻原题所研究的分岔及相应 KdV 解所涉及的奇异能级。"
         }
       },
+      "review": {
+        "boundary_cases": "The discriminant may vanish at a phase point. The differential is computed there in the original coordinates. The separation relations given for the strict chart are explanatory context.",
+        "correspondence": {
+          "conclusion": "The target states that a real-region level is singular exactly when its separation polynomial has a repeated complex root.",
+          "correspondence": "Polynomial matrix evaluation recovers the potential coefficients from the second column. Failure of surjectivity to the real plane expresses ambient differential rank below two.",
+          "definitions": "The companion matrix, its polynomial potentials, the ordered momentum pair, the closed real discriminant region and the complex repeated root test match the frozen definitions.",
+          "hypotheses": "The two degree of freedom KdV case fixes the auxiliary polynomial to one and uses a monic real quintic with five distinct real roots. Both real levels are arbitrary.",
+          "reviewer": "site-review-Wo1bjqYhCDcqodHkxXeycW7P03gFuBSRbC9nngqKSGU",
+          "scope": "The frozen proposition records the proposed criterion in the second sentence of Problem 7. The first sentence asks for a general description and the nearby problems ask about distinct phenomena.",
+          "source_statement": "The second question of Problem 7 on page 30 asks whether the singular levels of the real KdV reduction correspond exactly to coinciding roots of its separation polynomial."
+        },
+        "dependencies": "The frozen definition uses Mathlib matrices, polynomials and real Frechet differentiation. Its mathematical interpretation uses the smoothness of the polynomial momentum map and the two dimensional codomain.",
+        "domains": "The coefficient polynomial and all original phase coordinates are real. The pair of levels belongs to the real plane. The repeated root is quantified over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "72ec568c5eb5dba30623244166e7f6693e26611cfdbd86d0c97411bb713d7d1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c64d0c09c0a2d944c1c3e5b9f0c6922dada7734057f9f2bca8a5c2b1afb734e"
+        },
+        "nonvacuity": "A monic product of linear factors with roots negative two, negative one, zero, one and two supplies a valid quintic. All real pairs of levels, including the zero pair, are in the quantifier domain.",
+        "preparer": "site-publication-5cd480fb52ab5ba7a1728076c5b286522dd1fea0",
+        "reviewer": "site-review-Wo1bjqYhCDcqodHkxXeycW7P03gFuBSRbC9nngqKSGU",
+        "source_sha256": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf",
+        "target_digest": "713d096aeca66b6a0a6e522beee17a85b60b3a2b5042ab5d00c11433fff14571"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "5cd480fb52ab5ba7a1728076c5b286522dd1fea0",
         "sha256": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "713d096aeca66b6a0a6e522beee17a85b60b3a2b5042ab5d00c11433fff14571"
     }
   }
