@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the two-degree-of-freedom KdV system with $n=1$, $d=0$ and $m(\\lambda)=1$. Let $c\\in\\mathbb{R}[\\lambda]$ be monic of degree five with five distinct real roots. In the canonical cotangent coordinates $(w,z,p_w,p_z)$ on $T^*\\mathbb{R}^2$, put",
+      "id": "quintic-and-real-levels",
+      "lean_fragment": "  let sourceQuintic (c : Polynomial ℝ) : Prop :=\n    c.Monic ∧ c.natDegree = 5 ∧\n      ∃ r₁ r₂ r₃ r₄ r₅ : ℝ,\n        r₁ < r₂ ∧ r₂ < r₃ ∧ r₃ < r₄ ∧ r₄ < r₅ ∧\n        c.eval r₁ = 0 ∧ c.eval r₂ = 0 ∧ c.eval r₃ = 0 ∧\n        c.eval r₄ = 0 ∧ c.eval r₅ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$M=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad c(M)=g_1 M+g_2 I,$$\nwhich defines the potentials $g_1$ and $g_2$. The Hamiltonian and first integral are",
+      "id": "companion-matrix-and-potentials",
+      "lean_fragment": "  let companion (w z : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    Matrix.of (fun i j =>\n      if j = 0 then\n        if i = 0 then -w else -z\n      else\n        if i = 0 then 1 else 0)\n  let momentum (c : Polynomial ℝ) (x : Fin 4 → ℝ) : ℝ × ℝ :=\n    let w := x 0\n    let z := x 1\n    let p_w := x 2\n    let p_z := x 3\n    let S := Polynomial.aeval (companion w z) c\n    let g₁ := S 0 1\n    let g₂ := S 1 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "which defines the potentials $g_1$ and $g_2$. The Hamiltonian and first integral are\n$$\\begin{aligned}\nH&=\\tfrac12(2p_wp_z+wp_z^2)+g_1,\\\\\nF&=\\tfrac12(-p_w^2-2wp_wp_z+(z-w^2)p_z^2)-g_2.\n\\end{aligned}$$",
+      "id": "hamiltonian-and-first-integral",
+      "lean_fragment": "  let momentum (c : Polynomial ℝ) (x : Fin 4 → ℝ) : ℝ × ℝ :=\n    let w := x 0\n    let z := x 1\n    let p_w := x 2\n    let p_z := x 3\n    let S := Polynomial.aeval (companion w z) c\n    let g₁ := S 0 1\n    let g₂ := S 1 1\n    ((2 * p_w * p_z + w * p_z ^ 2) / 2 + g₁,\n      (-p_w ^ 2 - 2 * w * p_w * p_z + (z - w ^ 2) * p_z ^ 2) / 2 - g₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the common level is singular if it contains a point $(w,z,p_w,p_z)$ with $w^2-4z\\ge 0$ at which $\\operatorname{rank}d(H,F)<2$. The differential is taken in the original cotangent coordinates, including at $w^2-4z=0$. A repeated root means that there exists $r\\in\\mathbb{C}$ with $P_{h,f}(r)=P'_{h,f}(r)=0$.",
+      "id": "critical-point-in-the-closed-real-region",
+      "lean_fragment": "  let singularRealLevel (c : Polynomial ℝ) (h f : ℝ) : Prop :=\n    ∃ x : Fin 4 → ℝ,\n      0 ≤ (x 0) ^ 2 - 4 * x 1 ∧\n      momentum c x = (h, f) ∧\n      ¬ Function.Surjective\n        ((fderiv ℝ (momentum c) x) : (Fin 4 → ℝ) → ℝ × ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every polynomial $c$ and every pair of real level values $(h,f)$ as specified below, is the common level of the momentum map $(H,F)$ singular over the real region $w^2-4z\\ge 0$ if and only if the separation polynomial\n$$P_{h,f}(\\lambda)=\\lambda h-f-c(\\lambda)$$\nhas a repeated root?\n\nHere the common level is singular if it contains a point $(w,z,p_w,p_z)$ with $w^2-4z\\ge 0$ at which $\\operatorname{rank}d(H,F)<2$. The differential is taken in the original cotangent coordinates, including at $w^2-4z=0$. A repeated root means that there exists $r\\in\\mathbb{C}$ with $P_{h,f}(r)=P'_{h,f}(r)=0$.",
+      "id": "separation-polynomial-and-repeated-root",
+      "lean_fragment": "  let separationPolynomial (c : Polynomial ℝ) (h f : ℝ) : Polynomial ℂ :=\n    Polynomial.C (h : ℂ) * Polynomial.X - Polynomial.C (f : ℂ) -\n      c.map (algebraMap ℝ ℂ)\n  let hasMultipleRoot (P : Polynomial ℂ) : Prop :=\n    ∃ r : ℂ, P.eval r = 0 ∧ P.derivative.eval r = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every polynomial $c$ and every pair of real level values $(h,f)$ as specified below, is the common level of the momentum map $(H,F)$ singular over the real region $w^2-4z\\ge 0$ if and only if the separation polynomial\n$$P_{h,f}(\\lambda)=\\lambda h-f-c(\\lambda)$$\nhas a repeated root?",
+      "id": "universal-biconditional",
+      "lean_fragment": "  ∀ c : Polynomial ℝ, sourceQuintic c → ∀ h f : ℝ,\n    singularRealLevel c h f ↔ hasMultipleRoot (separationPolynomial c h f)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5cd480fb52ab5ba7a1728076c5b286522dd1fea0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks, for every real monic quintic with five distinct real roots and every pair of real levels, whether a level contains an ambient critical point in the closed real region exactly when its separation polynomial has a repeated complex root.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed this question in the second sentence of Problem 7 in Section 4.2, page 30 of their November 28, 2026 preprint.",
+      "motivation": "A repeated-root criterion would describe the critical values of the real KdV momentum map in terms of a polynomial. These values locate the singular levels that arise in the neighboring questions on bifurcations and KdV solutions.",
+      "statement": "For every polynomial $c$ and every pair of real level values $(h,f)$ as specified below, is the common level of the momentum map $(H,F)$ singular over the real region $w^2-4z\\ge 0$ if and only if the separation polynomial\n$$P_{h,f}(\\lambda)=\\lambda h-f-c(\\lambda)$$\nhas a repeated root?\n\nHere the common level is singular if it contains a point $(w,z,p_w,p_z)$ with $w^2-4z\\ge 0$ at which $\\operatorname{rank}d(H,F)<2$. The differential is taken in the original cotangent coordinates, including at $w^2-4z=0$. A repeated root means that there exists $r\\in\\mathbb{C}$ with $P_{h,f}(r)=P'_{h,f}(r)=0$.",
+      "title": "Singular levels and repeated roots in the real KdV reduction"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个有五个互异实根的实首一五次多项式和任意一对实能级，询问能级在闭实区内含有动量映射的临界点，是否恰好等价于分离多项式在复数域中有重根。临界点由原始余切坐标中的微分判定。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 与 Vladimir S. Matveev 在二〇二六年十一月二十八日版预印本第四点二节第三十页第七题的第二句提出此问。",
+      "motivation": "如果重根判据成立，就可以通过多项式刻画 KdV 实区动量映射的临界值，并定位相邻原题研究分岔及相应 KdV 解时所涉及的奇异能级。",
+      "statement": "对满足下述条件的每个多项式 $c$ 及任意实能级值 $(h,f)$，动量映射 $(H,F)$ 的共同能级在实区 $w^2-4z\\ge 0$ 上奇异，是否当且仅当分离多项式\n$$P_{h,f}(\\lambda)=\\lambda h-f-c(\\lambda)$$\n有重根？\n\n这里共同能级奇异，是指它含有一点 $(w,z,p_w,p_z)$，该点满足 $w^2-4z\\ge 0$ 且 $\\operatorname{rank}d(H,F)<2$。微分在原始余切坐标中取，在 $w^2-4z=0$ 上亦如此。重根指存在 $r\\in\\mathbb{C}$ 使 $P_{h,f}(r)=P'_{h,f}(r)=0$。",
+      "title": "KdV 实数约化的奇异能级与重根"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215935-8D8D-RealKdvSingularLevelsAndRepeatedRoots",
+  "review_scope": {
+    "boundary_cases": "The discriminant may vanish at a phase point. The differential is computed there in the original coordinates. The separation relations given for the strict chart are explanatory context.",
+    "correspondence": {
+      "conclusion": "The target states that a real-region level is singular exactly when its separation polynomial has a repeated complex root.",
+      "correspondence": "Polynomial matrix evaluation recovers the potential coefficients from the second column. Failure of surjectivity to the real plane expresses ambient differential rank below two.",
+      "definitions": "The companion matrix, its polynomial potentials, the ordered momentum pair, the closed real discriminant region and the complex repeated root test match the frozen definitions.",
+      "hypotheses": "The two degree of freedom KdV case fixes the auxiliary polynomial to one and uses a monic real quintic with five distinct real roots. Both real levels are arbitrary.",
+      "reviewer": "site-review-Wo1bjqYhCDcqodHkxXeycW7P03gFuBSRbC9nngqKSGU",
+      "scope": "The frozen proposition records the proposed criterion in the second sentence of Problem 7. The first sentence asks for a general description and the nearby problems ask about distinct phenomena.",
+      "source_statement": "The second question of Problem 7 on page 30 asks whether the singular levels of the real KdV reduction correspond exactly to coinciding roots of its separation polynomial."
+    },
+    "dependencies": "The frozen definition uses Mathlib matrices, polynomials and real Frechet differentiation. Its mathematical interpretation uses the smoothness of the polynomial momentum map and the two dimensional codomain.",
+    "domains": "The coefficient polynomial and all original phase coordinates are real. The pair of levels belongs to the real plane. The repeated root is quantified over the complex numbers.",
+    "nonvacuity": "A monic product of linear factors with roots negative two, negative one, zero, one and two supplies a valid quintic. All real pairs of levels, including the zero pair, are in the quantifier domain.",
+    "preparer": "site-publication-5cd480fb52ab5ba7a1728076c5b286522dd1fea0",
+    "reviewer": "site-review-Wo1bjqYhCDcqodHkxXeycW7P03gFuBSRbC9nngqKSGU",
+    "source_sha256": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf",
+    "target_digest": "713d096aeca66b6a0a6e522beee17a85b60b3a2b5042ab5d00c11433fff14571"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.2, The real case, page 30, Problem 7, second question. Definitions on pages 27–29 and 68.",
+    "path": "README.md",
+    "prior_credit": "Problem 7 was posed by Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev in the cited version.",
+    "revision": "5cd480fb52ab5ba7a1728076c5b286522dd1fea0",
+    "sha256": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf"
+  },
+  "source_digest": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf",
+  "sources": {
+    "README.md": {
+      "sha256": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sourceQuintic (c : Polynomial ℝ) : Prop :=\n    c.Monic ∧ c.natDegree = 5 ∧\n      ∃ r₁ r₂ r₃ r₄ r₅ : ℝ,\n        r₁ < r₂ ∧ r₂ < r₃ ∧ r₃ < r₄ ∧ r₄ < r₅ ∧\n        c.eval r₁ = 0 ∧ c.eval r₂ = 0 ∧ c.eval r₃ = 0 ∧\n        c.eval r₄ = 0 ∧ c.eval r₅ = 0\n  let companion (w z : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    Matrix.of (fun i j =>\n      if j = 0 then\n        if i = 0 then -w else -z\n      else\n        if i = 0 then 1 else 0)\n  let momentum (c : Polynomial ℝ) (x : Fin 4 → ℝ) : ℝ × ℝ :=\n    let w := x 0\n    let z := x 1\n    let p_w := x 2\n    let p_z := x 3\n    let S := Polynomial.aeval (companion w z) c\n    let g₁ := S 0 1\n    let g₂ := S 1 1\n    ((2 * p_w * p_z + w * p_z ^ 2) / 2 + g₁,\n      (-p_w ^ 2 - 2 * w * p_w * p_z + (z - w ^ 2) * p_z ^ 2) / 2 - g₂)\n  let singularRealLevel (c : Polynomial ℝ) (h f : ℝ) : Prop :=\n    ∃ x : Fin 4 → ℝ,\n      0 ≤ (x 0) ^ 2 - 4 * x 1 ∧\n      momentum c x = (h, f) ∧\n      ¬ Function.Surjective\n        ((fderiv ℝ (momentum c) x) : (Fin 4 → ℝ) → ℝ × ℝ)\n  let separationPolynomial (c : Polynomial ℝ) (h f : ℝ) : Polynomial ℂ :=\n    Polynomial.C (h : ℂ) * Polynomial.X - Polynomial.C (f : ℂ) -\n      c.map (algebraMap ℝ ℂ)\n  let hasMultipleRoot (P : Polynomial ℂ) : Prop :=\n    ∃ r : ℂ, P.eval r = 0 ∧ P.derivative.eval r = 0\n  ∀ c : Polynomial ℝ, sourceQuintic c → ∀ h f : ℝ,\n    singularRealLevel c h f ↔ hasMultipleRoot (separationPolynomial c h f)\n",
+    "state": "preparing",
+    "target_digest": "713d096aeca66b6a0a6e522beee17a85b60b3a2b5042ab5d00c11433fff14571"
+  },
+  "target_id": "proposition"
+}

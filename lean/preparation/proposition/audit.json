@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The five roots of the coefficient polynomial are distinct. The separate level dependent polynomial can have repeated roots.",
+      "clause": "quintic-and-real-levels",
+      "conclusion": "Strictly ordered witnesses for five roots express exactly the distinct roots required for a monic polynomial of degree five.",
+      "definitions": "The leading coefficient is one, the natural degree is five, and the five ordered real numbers each evaluate to zero.",
+      "dependencies": "The assumptions use Mathlib monicity, degree and evaluation. The final two binders range over the reals.",
+      "hypotheses": "The KdV specialization fixes the two degrees of freedom and takes the auxiliary polynomial to be one. The coefficient polynomial is real.",
+      "nonvacuity": "The monic product of the linear factors with roots negative two, negative one, zero, one and two supplies an admissible polynomial.",
+      "quantifiers": "For every real polynomial satisfying these assumptions, the final declaration quantifies over every pair of real level values.",
+      "scope_and_credit": "The coefficient and specialization hypotheses come from the original KdV real case on page 28 of Bolsinov, Konyaev and Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second columns remain independent at repeated eigenvalues. Matrix evaluation gives defined potentials at the zero discriminant boundary.",
+      "clause": "companion-matrix-and-potentials",
+      "conclusion": "The characteristic equation puts the matrix polynomial in the span of the matrix and the identity. Their second columns recover the first and second potential coefficients in that order.",
+      "definitions": "The matrix has first column negative w and negative z, and second column one and zero. Evaluating the polynomial at the matrix yields the two potentials.",
+      "dependencies": "The construction uses the two by two companion matrix and Mathlib polynomial evaluation in a matrix algebra. The characteristic equation explains the potential coefficients.",
+      "hypotheses": "The auxiliary polynomial is one, so the matrix expression for the potential has no denominator requiring an additional domain condition.",
+      "nonvacuity": "The fixed second column of the companion matrix makes the coordinate extraction valid at every real position, including the origin.",
+      "quantifiers": "The construction applies to every real position pair and every admissible coefficient polynomial.",
+      "scope_and_credit": "The companion matrix and potential identity are those of the three authors on pages 27 and 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expressions are polynomial in the original coordinates, so their differential is defined even where the separated coordinate chart degenerates.",
+      "clause": "hamiltonian-and-first-integral",
+      "conclusion": "The Hamiltonian adds the first potential and the first integral subtracts the second. Both quadratic forms reproduce the factors, signs and squared terms on page 27.",
+      "definitions": "The coordinates list the two positions followed by their respective momenta. The ordered pair consists of the Hamiltonian and the first integral.",
+      "dependencies": "Mathlib real arithmetic and matrix polynomial evaluation give the two smooth functions used by the differential in the next clause.",
+      "hypotheses": "The kinetic terms are the original quadratic forms and the two potentials are determined by the same matrix evaluated at the given position.",
+      "nonvacuity": "The formulas define a map on the entire real cotangent space, including points with zero momenta.",
+      "quantifiers": "Both components are defined at every point of the real four dimensional cotangent phase space for each admissible polynomial.",
+      "scope_and_credit": "The kinetic and potential decomposition is credited to Bolsinov, Konyaev and Matveev in Section 4.1 and its continuation on page 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the discriminant restriction is allowed. The differential is that of the ambient momentum map, including at those boundary points.",
+      "clause": "critical-point-in-the-closed-real-region",
+      "conclusion": "Since the codomain is a real vector space of dimension two, failure of surjectivity of the differential is equivalent to rank strictly less than two.",
+      "definitions": "The level is the fiber of the ordered momentum pair. Its singular point is a point where the real differential has rank below two.",
+      "dependencies": "The map is smooth because its components are polynomial. Mathlib Frechet differentiation therefore represents the actual ambient differential.",
+      "hypotheses": "The witness lies on the specified level and satisfies the nonnegative discriminant condition in the original coordinates.",
+      "nonvacuity": "The closed region contains both points with positive discriminant and points with zero discriminant. An empty fiber cannot supply a critical point.",
+      "quantifiers": "For each admissible polynomial and each pair of real level values, singularity is witnessed by at least one real phase point.",
+      "scope_and_credit": "The real region is specified on page 28 and the rank definition of a singular point is stated on page 68 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root quantifier admits real and nonreal complex roots, and the derivative test also includes roots of multiplicity higher than two.",
+      "clause": "separation-polynomial-and-repeated-root",
+      "conclusion": "Simultaneous vanishing of the separation polynomial and its formal first derivative at one complex number is the repeated root condition.",
+      "definitions": "The separation polynomial is the level value of the Hamiltonian times the variable, minus the level value of the first integral, minus the coefficient polynomial.",
+      "dependencies": "Mathlib supplies the real to complex algebra map, constant polynomials, coefficient mapping, evaluation and formal polynomial differentiation.",
+      "hypotheses": "The real coefficients and the two real levels are embedded in the complex numbers before testing for a repeated root.",
+      "nonvacuity": "The polynomial retains degree five for every level. At the two zero levels it is the negative of the original polynomial and has only simple roots.",
+      "quantifiers": "After fixing the coefficient polynomial and both real level values, the repeated root condition asks for at least one complex number.",
+      "scope_and_credit": "The sign convention is the one appearing on pages 29 and 30. Problem 7 leaves the field of the coinciding roots unstated, so the target uses the complex root test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The critical point condition includes the discriminant zero boundary, and the root condition includes all complex roots.",
+      "clause": "universal-biconditional",
+      "conclusion": "The biconditional asks both whether a singular level forces a repeated root and whether a repeated root forces a singular level.",
+      "definitions": "The two predicates refer to a singular point on the closed real portion of the fiber and to a repeated root of its separation polynomial.",
+      "dependencies": "The biconditional uses the local definitions in the frozen proposition. No upstream solution declaration is required by the proposition.",
+      "hypotheses": "The implication from the quintic assumptions is outside the two level quantifiers. The real-region inequality belongs to the critical point witness.",
+      "nonvacuity": "An admissible quintic exists, and the levels are arbitrary. At empty fibers the singularity predicate is false by its existential definition.",
+      "quantifiers": "The question ranges over every admissible real polynomial and over every ordered pair of real levels, with no prior restriction to realized levels.",
+      "scope_and_credit": "This is the separately worded second question of Problem 7 on page 30. The preceding question asks more generally for conditions giving singular levels.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c64d0c09c0a2d944c1c3e5b9f0c6922dada7734057f9f2bca8a5c2b1afb734e",
+  "repository": "lean4human/L4H-20261210-215935-8D8D-RealKdvSingularLevelsAndRepeatedRoots",
+  "reviewer_operation": "site-review-Wo1bjqYhCDcqodHkxXeycW7P03gFuBSRbC9nngqKSGU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The wording of the second question of Problem 7 is anchored on page 30 of the fixed preprint. Pages 27 and 28 give the original momentum pair and the monic quintic assumptions. The real region on page 28 includes its discriminant zero boundary, while page 29 gives the separated relations on the strict chart and page 68 defines singularity by the rank drop. The frozen proposition preserves the universal real polynomial and level quantifiers, the existential critical point witness, the unrestricted complex repeated root test and both directions of the proposed criterion. The first sentence of Problem 7 gives the broader classification question and has its own source coordinate.",
+  "source_digest": "075445a504a3ca83755ec8435195337f918505bdb169b211b1fa8e433b8587cf",
+  "target_id": "proposition"
+}
